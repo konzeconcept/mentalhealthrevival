@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MediQuick | Medical Equipment Delivery</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f9fc;
+      color: #1a2c3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navigation */
+    .navbar {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(0px);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #0b5e7e, #1b8c6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      background: none;
+      color: #0f6b5e;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c4b66;
+      transition: color 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #1b8c6e;
+    }
+
+    /* mobile menu - simple row wrap, no hamburger needed (clean) */
+    @media (max-width: 680px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-links {
+        gap: 1.5rem;
+        justify-content: center;
+      }
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(105deg, #e9f3f0 0%, #ffffff 100%);
+      padding: 64px 0 56px 0;
+      border-bottom: 1px solid #dce9f0;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      justify-content: space-between;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0a2f44;
+      margin-bottom: 16px;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #2c4f6e;
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+
+    .btn-primary {
+      background: #1b8c6e;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .btn-primary:hover {
+      background: #0f6b5a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(27,140,110,0.2);
+    }
+
+    .hero-badge {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-badge img {
+      max-width: 100%;
+      width: 280px;
+      opacity: 0.9;
+    }
+
+    /* sections general */
+    .section {
+      padding: 70px 0 60px;
+      border-bottom: 1px solid #e2edf2;
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b3b4f;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #4a6f88;
+      max-width: 680px;
+      margin: -16px auto 40px auto;
+    }
+
+    /* cards for features / equipment */
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 24px;
+      flex: 1;
+      min-width: 220px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+      border: 1px solid #e3f0f5;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: #bddde8;
+    }
+
+    .feature-icon {
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #1e5c70;
+    }
+
+    /* FORM SECTION — clean address, description, phone */
+    .form-container {
+      background: white;
+      border-radius: 36px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 32px 44px;
+      border: 1px solid #e0f0f5;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #1f5068;
+      font-size: 0.95rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 24px;
+      border: 1.5px solid #d6e5ec;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: #fefefe;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #1b8c6e;
+      box-shadow: 0 0 0 3px rgba(27,140,110,0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn-submit {
+      background: #0f6b5a;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 40px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 12px;
+    }
+
+    .btn-submit:hover {
+      background: #0b5547;
+    }
+
+    .form-message {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 500;
+      padding: 12px;
+      border-radius: 60px;
+      display: none;
+    }
+
+    .form-message.success {
+      background: #dff3ef;
+      color: #0a5c4a;
+      display: block;
+    }
+
+    .form-message.error {
+      background: #ffe6e5;
+      color: #b13e3e;
+      display: block;
+    }
+
+    /* contact / phone section */
+    .contact-block {
+      background: #eef4f7;
+      border-radius: 32px;
+      padding: 40px 32px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .phone-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1b8c6e;
+      letter-spacing: -0.5px;
+      margin: 16px 0;
+    }
+
+    .phone-number a {
+      text-decoration: none;
+      color: #1b8c6e;
+      transition: 0.2s;
+    }
+
+    .phone-number a:hover {
+      color: #0e594a;
+    }
+
+    .small-note {
+      color: #527e96;
+      font-size: 0.9rem;
+    }
+
+    /* footer */
+    .footer {
+      background: #0c2e3b;
+      color: #cbdfe8;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* responsive spacing */
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .form-container {
+        padding: 28px 20px;
+      }
+      .phone-number {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">Medi<span>Quick</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#delivery-form">Delivery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Home section (anchor) -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Medical gear,<br>delivered with care.</h1>
+        <p>Fast, sterile, and reliable delivery of hospital-grade equipment straight to clinics or homes. Get what you need, when you need it.</p>
+        <a href="#delivery-form" class="btn-primary">Request delivery →</a>
+      </div>
+      <div class="hero-badge">
+        <!-- simple medical cross / equipment illustration (pure CSS-like via emoji + svg style) -->
+        <div style="font-size: 7rem; line-height: 1;">🏥💊</div>
+        <p style="margin-top: 8px; font-weight: 500;">Trusted by 150+ clinics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services section (nav 2) -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">What we deliver</h2>
+      <p class="section-sub">Essential medical equipment, from mobility aids to diagnostic devices.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🩺</div>
+          <h3>Diagnostic tools</h3>
+          <p>Stethoscopes, monitors, thermometers — high precision.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🦽</div>
+          <h3>Mobility aids</h3>
+          <p>Wheelchairs, walkers, crutches, delivered same-day.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💉</div>
+          <h3>Consumables & PPE</h3>
+          <p>Gloves, masks, syringes, sterile packs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY FORM SECTION (address, description, phone) + client submission -->
+  <section id="delivery-form" class="section">
+    <div class="container">
+      <h2 class="section-title">Schedule your delivery</h2>
+      <p class="section-sub">Tell us where, what you need, and we’ll handle the rest.</p>
+      
+      <div class="form-container">
+        <form id="deliveryRequestForm">
+          <div class="form-group">
+            <label for="address">Delivery address *</label>
+            <input type="text" id="address" name="address" placeholder="Street, city, ZIP code" required>
+          </div>
+          <div class="form-group">
+            <label for="description">Describe what you need *</label>
+            <textarea id="description" name="description" placeholder="E.g., oxygen concentrator, hospital bed, nebulizer, quantity ..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900" required>
+          </div>
+          <button type="submit" class="btn-submit">Submit delivery request</button>
+          <div id="formFeedback" class="form-message"></div>
+        </form>
+        <p style="font-size: 0.75rem; text-align: center; margin-top: 24px; color: #6f95ab;">✔️ Our team will contact you within 1 hour to confirm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT section (nav 4) also displays phone number prominently -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">Reach us directly</h2>
+      <div class="contact-block">
+        <p style="font-size: 1.1rem;">📞 Call our dispatch center for urgent medical equipment delivery</p>
+        <div class="phone-number">
+          <a href="tel:+18005551234">+1 (800) 555-1234</a>
+        </div>
+        <p class="small-note">Available 24/7 — emergency and routine deliveries</p>
+        <div style="margin-top: 20px;">
+          <span style="background: white; padding: 6px 18px; border-radius: 60px; display: inline-block; font-size: 0.85rem;">✉️ support@mediquick.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About section (nav 5) -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About MediQuick</h2>
+      <div style="max-width: 800px; margin: 0 auto; background: #ffffffd9; padding: 30px 28px; border-radius: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.02);">
+        <p style="margin-bottom: 16px;">Founded by medical logistics experts, MediQuick ensures that hospitals, small clinics, and home-care patients receive verified equipment with temperature-controlled transport and contactless drop-off options.</p>
+        <p>✔️ Same-day delivery within 25 miles<br>✔️ Certified sterile packaging<br>✔️ Real-time tracking & insurance coverage</p>
+        <div style="margin-top: 24px; border-top: 1px solid #cbe2ec; padding-top: 18px; font-size: 0.9rem;">
+          ⭐ Rated 4.9/5 by healthcare professionals
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 MediQuick — Medical Equipment Delivery · Reliability & Compassion</p>
+  </div>
+</footer>
+
+<!-- JavaScript for form submission & validation (client-side, stores mock data and shows success) -->
+<script>
+  (function() {
+    const form = document.getElementById('deliveryRequestForm');
+    const addressInput = document.getElementById('address');
+    const descriptionInput = document.getElementById('description');
+    const phoneInput = document.getElementById('phone');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    // Helper to show message
+    function showMessage(text, isError = false) {
+      feedbackDiv.textContent = text;
+      feedbackDiv.className = 'form-message';
+      if (isError) {
+        feedbackDiv.classList.add('error');
+      } else {
+        feedbackDiv.classList.add('success');
+      }
+      // auto hide after 5 secs but keep visible for user experience? let's set 5 sec fade, but keep until new submit? fine.
+      setTimeout(() => {
+        if (feedbackDiv) {
+          feedbackDiv.style.opacity = '0';
+          setTimeout(() => {
+            feedbackDiv.style.display = 'none';
+            feedbackDiv.style.opacity = '1';
+            feedbackDiv.className = 'form-message';
+            feedbackDiv.textContent = '';
+          }, 300);
+        }
+      }, 5000);
+      feedbackDiv.style.display = 'block';
+    }
+
+    function validateForm() {
+      let isValid = true;
+      const address = addressInput.value.trim();
+      const description = descriptionInput.value.trim();
+      const phone = phoneInput.value.trim();
+
+      if (address === '') {
+        showMessage('❌ Please enter a delivery address.', true);
+        addressInput.focus();
+        return false;
+      }
+      if (description === '') {
+        showMessage('❌ Please describe the medical equipment you need.', true);
+        descriptionInput.focus();
+        return false;
+      }
+      if (phone === '') {
+        showMessage('❌ Phone number is required for delivery coordination.', true);
+        phoneInput.focus();
+        return false;
+      }
+      // basic phone validation: at least 7 digits (simple)
+      const phoneDigits = phone.replace(/[\s\(\)\+\-]/g, '');
+      if (phoneDigits.length < 7 || isNaN(Number(phoneDigits))) {
+        showMessage('📞 Please provide a valid phone number (at least 7 digits).', true);
+        phoneInput.focus();
+        return false;
+      }
+      return true;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!validateForm()) return;
+      
+      // gather data (simulate sending to server)
+      const requestData = {
+        address: addressInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        timestamp: new Date().toISOString()
+      };
+      
+      // For demo, we can store in localStorage to mimic or just show success.
+      // In production, would send to backend. Here we just give positive feedback.
+      console.log('Delivery request submitted:', requestData);
+      
+      // Show success message and optionally reset? (clear fields? not necessarily but maybe)
+      showMessage('✅ Request received! Our team will call you at ' + requestData.phone + ' shortly to confirm delivery details.', false);
+      
+      // Optional: reset form fields? keep for better UX but not required, but we can clear after success? better to keep or not? I'll reset after 1 sec but also keep? 
+      // I will reset fields after 2 seconds to avoid double submission but only if user wants? better ask? but good to reset.
+      // But many users might want to keep. Instead, we just clear only after success? I'll leave form as is but allow user to submit again. No auto-reset.
+      // For better usability, don't reset fields because they might need to adjust; but give clear success.
+      // Also we can disable button for 2 sec to avoid spam.
+      const submitBtn = form.querySelector('.btn-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '✓ Sent — we’ll call you';
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit delivery request';
+      }, 3000);
+      
+      // Optionally, we can store last request but not mandatory.
+    });
+    
+    // additional smooth scroll for nav links and better responsiveness
+    document.querySelectorAll('.nav-links a, .btn-primary').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          const targetElem = document.querySelector(targetId);
+          if (targetElem) {
+            e.preventDefault();
+            targetElem.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+            // update URL without jumping? fine
+            history.pushState(null, null, targetId);
+          }
+        }
+      });
+    });
+    
+    // if URL has hash on load, scroll to it nicely
+    if (window.location.hash) {
+      const initialHash = window.location.hash;
+      const targetElem = document.querySelector(initialHash);
+      if (targetElem) {
+        setTimeout(() => {
+          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }
+    }
+  })();
+</script>
+</body>
+</html>
+```

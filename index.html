@@ -1,0 +1,898 @@
+<!-- <?php
+session_start();
+require_once 'incs/config.php'; // This now references bizwallet1 database
+
+// Initialize variables
+$fullname = $email = $phone = $referral_code = $about_us = "";
+$errors = [];
+$success = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Get and sanitize form data
+    $fullname = trim($_POST['fullname'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $referral_code = trim($_POST['referral_code'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
+    $about_us = trim($_POST['about_us'] ?? '');
+    
+    // Validation
+    
+    // Fullname validation
+    if (empty($fullname)) {
+        $errors['fullname'] = "Full name is required";
+    } elseif (strlen($fullname) < 3) {
+        $errors['fullname'] = "Full name must be at least 3 characters";
+    } elseif (!preg_match("/^[a-zA-Z\s]+$/", $fullname)) {
+        $errors['fullname'] = "Full name can only contain letters and spaces";
+    }
+    
+    // Email validation
+    if (empty($email)) {
+        $errors['email'] = "Email is required";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Please enter a valid email address";
+    }
+    
+    // Phone validation
+    if (empty($phone)) {
+        $errors['phone'] = "Phone number is required";
+    } elseif (!preg_match("/^[0-9]{10,15}$/", preg_replace("/[^0-9]/", "", $phone))) {
+        $errors['phone'] = "Please enter a valid phone number (10-15 digits)";
+    }
+    
+    // Password validation
+    if (empty($password)) {
+        $errors['password'] = "Password is required";
+    } elseif (strlen($password) < 8) {
+        $errors['password'] = "Password must be at least 8 characters";
+    } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/", $password)) {
+        $errors['password'] = "Password must contain at least one uppercase letter, one lowercase letter, and one number";
+    }
+    
+    // Confirm password validation
+    if ($password !== $confirm_password) {
+        $errors['confirm_password'] = "Passwords do not match";
+    }
+    
+    // Check if email already exists in bizwallet1 database
+    if (empty($errors)) {
+        try {
+            $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+            $stmt->execute([$email]);
+            
+            if ($stmt->rowCount() > 0) {
+                $errors['email'] = "This email is already registered";
+            }
+        } catch(PDOException $e) {
+            $errors['database'] = "Database error: " . $e->getMessage();
+        }
+    }
+    
+    // If no errors, insert into bizwallet1 database
+    if (empty($errors)) {
+        try {
+            // Hash the password
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            
+            // Generate a unique referral code for the user
+            $user_referral_code = 'BIZ' . strtoupper(uniqid());
+            
+            // Prepare SQL statement for bizwallet1 database
+            $sql = "INSERT INTO users (fullname, email, phone, referral_code, password, about_us) 
+                    VALUES (?, ?, ?, ?, ?, ?)";
+            
+            $stmt = $pdo->prepare($sql);
+            
+            if ($stmt->execute([$fullname, $email, $phone, $referral_code ?: $user_referral_code, $hashed_password, $about_us])) {
+                $success = "Registration successful! Welcome to BizWallet.";
+                
+                // Clear form data after successful registration
+                $fullname = $email = $phone = $referral_code = $about_us = "";
+                
+                // Optional: Redirect to login page after 3 seconds
+                header("refresh:3;url=login.php");
+            } else {
+                $errors['database'] = "Registration failed. Please try again.";
+            }
+        } catch(PDOException $e) {
+            $errors['database'] = "Database error: " . $e->getMessage();
+        }
+    }
+}
+?> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mental Health Revival | Professional Wellness & Support</title>
+    <!-- Preconnect & Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafcff;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container system */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ===== navigation ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1100;
+            transition: all 0.2s;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            max-height: 48px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #1e466e, #0f2c48);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1f3a4b;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .btn-consult {
+            background: #1e466e;
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-consult:hover {
+            background: #d4af37;
+            color: #1e2f3a !important;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2px;
+            background: #1e466e;
+            margin: 4px 0;
+            transition: 0.2s;
+        }
+
+        /* slideshow */
+        .scontainer {
+            margin-top: 88px;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 24px 20px 12px;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%);
+            color: white;
+            padding: 20px;
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dot.active {
+            background-color: #1e466e;
+            width: 28px;
+            border-radius: 8px;
+        }
+
+        /* mission statement */
+        .mission-statement {
+            max-width: 1280px;
+            margin: 40px auto 20px;
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 40px 48px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .statement-content {
+            flex: 2;
+        }
+
+        .statement-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f2c48;
+            margin-bottom: 20px;
+        }
+
+        .statement-content p {
+            color: #2c4c6c;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .mission-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #d4af37;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #4a627a;
+        }
+
+        .statement-image {
+            flex: 1;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.2);
+        }
+
+        .statement-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* youtube section */
+        .youtube-section {
+            padding: 60px 0;
+            background: #f8fafd;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f2c48;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #4a627a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        /* cards container (expandable) */
+        .cards-container {
+            max-width: 1280px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .expandable-card {
+            border-radius: 28px;
+            padding: 32px;
+            color: white;
+            transition: all 0.25s;
+            cursor: pointer;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.2);
+        }
+
+        .expandable-card .card-content h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .plus-sign {
+            font-size: 2rem;
+            font-weight: 300;
+            transition: transform 0.2s;
+        }
+
+        .expanded-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            margin-top: 12px;
+        }
+
+        .expandable-card.active .expanded-content {
+            max-height: 180px;
+        }
+
+        .write-up {
+            margin: 16px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .learn-more-btn {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* how it works */
+        .how-it-works, .testimonials, .contact {
+            padding: 64px 0;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .step {
+            text-align: center;
+            max-width: 280px;
+        }
+
+        .step-number {
+            background: #1e466e;
+            color: white;
+            width: 56px;
+            height: 56px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .testimonial-slider {
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #2c4c6c;
+        }
+
+        /* contact */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+
+        .contact-method {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin: 24px 0;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: #eef3fc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e466e;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .btn {
+            background: #1e466e;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* footer */
+        .footer {
+            background: #0f2c48;
+            color: #eef2f5;
+            padding: 48px 5% 24px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li a {
+            color: #cddfed;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #2a4b6e;
+            margin-top: 40px;
+            padding-top: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                padding: 100px 32px;
+                box-shadow: -8px 0 30px rgba(0,0,0,0.1);
+                transition: 0.3s;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .slideshow-container {
+                height: 300px;
+            }
+            .mission-statement {
+                padding: 28px;
+            }
+            .contact-container {
+                padding: 24px;
+            }
+        }
+        @media (max-width: 560px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+        .alert {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 28px;
+        }
+        .alert-success {
+            background: #e0f2e9;
+            color: #1f6e43;
+        }
+        .alert-error {
+            background: #fee9e6;
+            color: #bc4e2c;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="./img/mentalhealthlogo.png" alt="Mental Health Revival Logo" class="logo-img" onerror="this.src='https://placehold.co/60x60?text=MHR'">
+            <div class="logo-text">Mental Health Revival</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="./aboutus/aboutus.html">About Us</a></li>
+            <li><a href="./product and services/mentalhealthservice.html">Delivery</a></li>
+            <li><a href="#contact">Contact</a></li>
+             <li><a href="./register.php" class="btn-consult">Sign up</a></li>
+              <li><a href="./signout.html" class="btn-consult">Sign out</a></li>
+            <li><a href="#contact" class="btn-consult">Book Consultation</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </header>
+
+    <div class="scontainer">
+        <div class="slideshow-container">
+            <div class="slide active"><img src="./img/feb.png" alt="Revival Team" class="slide-image"><div class="slide-caption">Revival Team — Compassionate Experts</div></div>
+            <div class="slide"><img src="./img/feb2.png" alt="Recovery Path" class="slide-image"><div class="slide-caption">Your Path to Emotional Wellness</div></div>
+            <div class="slide"><img src="./img/Jan282026.png" alt="Get Revived" class="slide-image"><div class="slide-caption">Get Revived — Begin Your Journey</div></div>
+        </div>
+        <div class="dots-container" id="dotsContainer"></div>
+    </div>
+
+    <div class="container">
+        <div class="mission-statement">
+            <div class="statement-content">
+                <h3>Proven Expertise Approach</h3>
+                <p>With over 11 years of dedicated practice and thousands of breakthroughs, our specialists have set the gold standard in mental health revival. Emotional restoration is the heart of our mission, and the transformed lives of our clients speak for themselves.</p>
+                <div class="mission-stats">
+                    <div class="stat-item"><span class="stat-number" data-count="11">0</span><span class="stat-label">Years Experience</span></div>
+                    <div class="stat-item"><span class="stat-number" data-count="10000">0</span><span class="stat-label">Lives Transformed</span></div>
+                    <div class="stat-item"><span class="stat-number" data-count="100">0</span><span class="stat-label">Commitment to Recovery</span></div>
+                </div>
+            </div>
+            <div class="statement-image"><img src="./img/photo_2025-09-02_02-14-33-removebg-preview.png" alt="Wellness team" onerror="this.src='https://placehold.co/400x300?text=Healing+Journey'"></div>
+        </div>
+
+        <div class="mission-statement" style="margin-top: 0;">
+            <div class="statement-content">
+                <h3>Restoring Your Inner Flow: Our Path to Healing</h3>
+                <p>Our work in healing deep fractures and restoring vital emotional flow is where we truly shine. We understand that some wounds occur under extreme pressure—in those high-stakes moments where traditional coping mechanisms simply break down. When the pressure of life feels unsustainable, our intervention is precise, steadfast, and resilient.</p>
+                <p>We specialize in helping you contain overwhelming emotions, mending the breaks in your spirit, and reinforcing your internal systems to withstand the demands of your world. Your journey to revival begins with a single, supported step.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- YouTube Section -->
+    <section class="youtube-section">
+        <div class="container">
+            <div class="section-title"><h2>Learn & get inspired</h2><p>Guidance, tips, and encouragement on your wellness journey.</p></div>
+            <div class="videos-container" id="videosContainer">
+                <div class="video-card"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/ATqI1YLsifc" title="The Hidden Struggles of Addiction" allowfullscreen></iframe></div><div class="video-info"><h3>The Hidden Struggles of Addiction</h3><p>Insightful perspective on recovery pathways.</p></div></div>
+                <div class="video-card"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/GTTF2WqkZGw" title="Family Responsibilities & Mental Health" allowfullscreen></iframe></div><div class="video-info"><h3>Family Responsibilities & Mental Well-being</h3><p>Understanding boundaries and self-care.</p></div></div>
+                <div class="video-card"><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/og4S9xPRX9A" title="Mental Health Importance 2026" allowfullscreen></iframe></div><div class="video-info"><h3>Why Mental Health Matters Today</h3><p>Essential strategies for modern resilience.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expandable Service Cards -->
+    <div class="cards-container">
+        <div class="expandable-card" style="background: linear-gradient(135deg, #1976d2, #0d47a1);">
+            <div class="card-content"><h3>Mental Health Revival</h3><div class="plus-sign">+</div>
+            <div class="expanded-content"><div class="write-up">Specialized therapy, coaching, and holistic restoration for deep emotional renewal.</div><a href="./engineering.html" class="learn-more-btn">Learn More</a></div></div>
+        </div>
+        <div class="expandable-card" style="background: linear-gradient(135deg, #388e3c, #1b5e20);">
+            <div class="card-content"><h3>Orphanage Support</h3><div class="plus-sign">+</div>
+            <div class="expanded-content"><div class="write-up">Empowering young lives with mental health resources and community care programs.</div><a href="./maintenance.html" class="learn-more-btn">Learn More</a></div></div>
+        </div>
+        <div class="expandable-card" style="background: linear-gradient(135deg, #f57c00, #e65100);">
+            <div class="card-content"><h3>Medical Delivery</h3><div class="plus-sign">+</div>
+            <div class="expanded-content"><div class="write-up">Reliable mental health medication & wellness supply logistics, discreet and fast.</div><a href="./product and services/medicaldelivery.html" class="learn-more-btn">Learn More</a></div></div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="how-it-works"><div class="container"><div class="section-title"><h2>How It Works</h2><p>Simple steps to begin your revival journey.</p></div>
+    <div class="steps-container"><div class="step"><div class="step-number">1</div><h3>Reach Out</h3><p>Contact us through our secure form or phone.</p></div>
+    <div class="step"><div class="step-number">2</div><h3>Match & Connect</h3><p>We'll pair you with the right professional.</p></div>
+    <div class="step"><div class="step-number">3</div><h3>Begin Your Journey</h3><p>Start consultation in a safe environment.</p></div></div></div></section>
+
+    <!-- Testimonials -->
+    <section class="testimonials"><div class="container"><div class="section-title"><h2>What People Are Saying</h2><p>Real stories of hope and revival.</p></div>
+    <div class="testimonial-slider"><div class="testimonial-text">“After months of feeling isolated with my anxiety, finding Mental Health Revival was a turning point. The support group gave me a sense of community I desperately needed.”</div><div class="testimonial-author" style="margin-top: 16px; font-weight:600;">— Samantha R.</div></div></div></section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact"><div class="container"><div class="section-title"><h2>Get In Touch</h2><p>Start your mental health revival journey today.</p></div>
+    <div class="contact-container"><div class="contact-info"><h3>Contact Information</h3><p>We're available within 24 hours.</p>
+    <div class="contact-method"><div class="contact-icon"><i class="fas fa-phone"></i></div><div><h4>Phone</h4><p>1-800-REVIVE-1</p></div></div>
+    <div class="contact-method"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><p>owuamalamchinonso3@gmail.com</p></div></div>
+    <div class="contact-method"><div class="contact-icon"><i class="fas fa-clock"></i></div><div><h4>Hours</h4><p>Mon-Fri: 9am-8pm EST<br>Sat: 10am-4pm EST</p></div></div>
+    <div class="contact-method"><div class="contact-icon"><i class="fab fa-youtube"></i></div><div><h4>YouTube Channel</h4><p>Subscribe for mental health insights</p></div></div></div>
+    <div class="contact-form"><h3>Send Us a Message</h3><div id="formAlert" class="alert"></div>
+    <form id="contactForm"><div class="form-group"><label>Full Name *</label><input type="text" id="name" class="form-control" required></div>
+    <div class="form-group"><label>Email Address *</label><input type="email" id="email" class="form-control" required></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" class="form-control"></div>
+    <div class="form-group"><label>Service Interested In *</label><select id="service" class="form-control" required><option value="">Select a service</option><option>One-on-One Consultation</option><option>Support Group</option><option>Weekly Encouragement</option><option>Other</option></select></div>
+    <div class="form-group"><label>Your Message *</label><textarea id="message" rows="4" class="form-control" required></textarea></div>
+    <button type="submit" class="btn">Send Message</button></form></div></div></div></section>
+
+    <footer class="footer"><div class="footer-content"><div class="footer-section"><h3>Get In Touch</h3><p>Ready to discuss your next step? Contact us today.</p><div class="contact-buttons" style="margin-top:16px;"><a href="tel:+14372672335" class="btn-consult" style="background:#d4af37; color:#0f2c48;">Call Us</a></div></div>
+    <div class="footer-section"><h3>Quick Links</h3><ul class="footer-links"><li><a href="#">Home</a></li><li><a href="./aboutus/aboutus.html">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-section"><h3>Contact Info</h3><p><i class="fas fa-map-marker-alt"></i> 5100 Erin Mills Parkway, Unit E100a, Mississauga, Canada</p><p><i class="fas fa-phone"></i> +1 (437) 267-2335</p><p><i class="fas fa-envelope"></i> areacogltd@gmail.com</p></div></div>
+    <div class="footer-bottom"><p>&copy; 2025 Mental Health Revival. All rights reserved.</p></div></footer>
+
+    <script>
+        // slideshow + navigation + card toggle + stats counter + form handler
+        (function(){
+            // Navigation toggle
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            if(hamburger){
+                hamburger.addEventListener('click',()=>{
+                    hamburger.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+                document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>{
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }));
+            }
+
+            // slideshow logic
+            let slides = document.querySelectorAll('.slide');
+            let current = 0;
+            let interval;
+            const dotsContainer = document.getElementById('dotsContainer');
+            function updateDots(){
+                document.querySelectorAll('.dot').forEach((dot,idx)=>{
+                    if(idx===current) dot.classList.add('active');
+                    else dot.classList.remove('active');
+                });
+            }
+            function goToSlide(index){
+                slides[current].classList.remove('active');
+                current = (index+slides.length)%slides.length;
+                slides[current].classList.add('active');
+                updateDots();
+            }
+            function nextSlide(){ goToSlide(current+1); }
+            function createDots(){
+                if(!dotsContainer) return;
+                dotsContainer.innerHTML='';
+                for(let i=0;i<slides.length;i++){
+                    let dot=document.createElement('div');
+                    dot.classList.add('dot');
+                    if(i===current) dot.classList.add('active');
+                    dot.addEventListener('click',()=>goToSlide(i));
+                    dotsContainer.appendChild(dot);
+                }
+            }
+            function startAuto(){ if(interval) clearInterval(interval); interval = setInterval(nextSlide,5000); }
+            createDots();
+            startAuto();
+            if(slides.length) setInterval(()=>{}, 100); 
+
+            // Expandable Cards
+            const cards = document.querySelectorAll('.expandable-card');
+            cards.forEach(card=>{
+                card.addEventListener('click',(e)=>{
+                    if(e.target.classList && e.target.classList.contains('learn-more-btn')) return;
+                    card.classList.toggle('active');
+                });
+            });
+
+            // Stat counter animation
+            const statNumbers = document.querySelectorAll('.stat-number');
+            function animateStats(){
+                statNumbers.forEach(el=>{
+                    const target = parseInt(el.getAttribute('data-count'));
+                    if(isNaN(target)) return;
+                    let currentVal = 0;
+                    const step = Math.ceil(target/45);
+                    const timer = setInterval(()=>{
+                        currentVal+=step;
+                        if(currentVal>=target){
+                            el.innerText = target;
+                            clearInterval(timer);
+                        } else el.innerText = currentVal;
+                    },30);
+                });
+            }
+            const observer = new IntersectionObserver((entries)=>{
+                entries.forEach(entry=>{
+                    if(entry.isIntersecting){
+                        animateStats();
+                        observer.disconnect();
+                    }
+                });
+            },{threshold:0.4});
+            const missionStats = document.querySelector('.mission-stats');
+            if(missionStats) observer.observe(missionStats);
+            else animateStats();
+
+            // Contact form (mock submission with alert)
+            const contactForm = document.getElementById('contactForm');
+            const alertDiv = document.getElementById('formAlert');
+            if(contactForm){
+                contactForm.addEventListener('submit',(e)=>{
+                    e.preventDefault();
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const message = document.getElementById('message').value.trim();
+                    if(!name || !email || !message){
+                        alertDiv.innerHTML = '<div class="alert alert-error">Please fill all required fields.</div>';
+                        setTimeout(()=>alertDiv.innerHTML='',3000);
+                        return;
+                    }
+                    alertDiv.innerHTML = '<div class="alert alert-success">Thank you! We’ll reach out within 24h.</div>';
+                    contactForm.reset();
+                    setTimeout(()=>alertDiv.innerHTML='',4000);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

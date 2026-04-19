@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluiden Pentra | Maintenance Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../aboutus/style.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #222;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+        /* Content Sections */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #1a3a5f;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4fd1c5;
+            display: inline-block;
+        }
+        
+        .content-block {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        .content-block p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #4a5568;
+        }
+        
+        .highlight {
+            background-color: #f0f9ff;
+            padding: 25px;
+            border-left: 5px solid #2c5282;
+            margin: 30px 0;
+            font-style: italic;
+        }
+        
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .image-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 280px;
+            position: relative;
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .image-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 58, 95, 0.85);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: #f8fafc;
+            padding: 60px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-item {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-item i {
+            font-size: 2.5rem;
+            color: #2c5282;
+            margin-bottom: 20px;
+        }
+        
+        .service-item h3 {
+            font-size: 1.4rem;
+            color: #1a3a5f;
+            margin-bottom: 15px;
+        }
+                
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== NAVIGATION MENU ==================== -->
+     <!-- Header with Navigation -->
+    <header class="navbar">
+        <div class="logo-container">
+            <!-- Replace with your company logo -->
+            <img src="../Images/fluidenlogo.jpg" alt="Fluiden Pentra Logo" class="logo-img">
+            <div class="logo-text">Fluiden Pentra Engineering LTD.</div>
+        </div>
+        
+        <!-- Desktop Navigation -->
+          <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="../product and services/ourservices.html">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <!-- Hamburger Menu Button (Mobile Only) -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Maintenance at its best</h2>
+            <p>Providing world-class maintenance services to Oil and Gas upstream facilities, pipelines, tank farms, refineries and gas processing plants worldwide.</p>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">Fluiden Pentra Maintenance Services</h2>
+            
+            <div class="content-block">
+                <p>Fluidem Pentra has extensive experience in providing maintenance services to Oil and Gas upstream facilities, pipelines, tank farms, refineries and gas processing plants. Fluidem Pentra has the capability to manage client facilities and maintain virtually any type of assets within the industrial environments.</p>
+                
+                <div class="image-gallery">
+                    <div class="image-item">
+                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Oil and Gas Facility">
+                        <div class="image-caption">Industrial Facility Maintenance</div>
+                    </div>
+                    <div class="image-item">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Maintenance Team">
+                        <div class="image-caption">Professional Maintenance Team</div>
+                    </div>
+                    <div class="image-item">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d4cb184827?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Gas Processing Plant">
+                        <div class="image-caption">Gas Processing Plant</div>
+                    </div>
+                </div>
+                
+                <p>Our excellent long term relationships with third party service providers and suppliers enable us to meet the most difficult challenges in service and delivery deadlines. Our unique recruitment, competence assurance and training processes have helped us form a quality team of maintenance professionals who currently deliver robust asset integrity services to the world's leading energy companies.</p>
+                
+                <div class="highlight">
+                    Fluidem Pentra in association with NLNG has established a world class maintenance management system to deliver operational excellence. The partnership approach has emerged as an extremely effective solution since it minimized communication and interface issues seen in traditional 'client-contractor' setup.
+                </div>
+                
+                <p>Fluidem Pentra's proven source country recruitment and skill assessment system ensured induction of high caliber employees. The efficient recruitment system is credited for effectively managing high volume short term mobilizations. Fluidem pentra has worked without a cost time incident (LTI) since beginning of contract in 2019 and has received various awards and appreciations from the Client. NLNG maintenance contract is a true demonstration of Fluidem Pentra's position as the contractor of choice for integrated maintenance of gas processing plants.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Maintenance Services</h2>
+            
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Plant Site Management</h3>
+                    <p>Comprehensive management of plant sites including planning, developing, and preventive/predictive maintenance programs.</p>
+                </div>
+                
+                <div class="service-item">
+                    <i class="fas fa-hard-hat"></i>
+                    <h3>Professional Safety & Repair</h3>
+                    <p>Integrated supply of craft personnel and supervision with emphasis on professional safety standards and timely repair services.</p>
+                </div>
+                
+                <div class="service-item">
+                    <i class="fas fa-fire-extinguisher"></i>
+                    <h3>Fire Fighting Systems</h3>
+                    <p>Installation, maintenance and inspection of fire fighting systems and equipment to ensure maximum safety compliance.</p>
+                </div>
+                
+                <div class="service-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Training & Coordination</h3>
+                    <p>On-site support coordination for vendors as well as specialized training programs when required for your team.</p>
+                </div>
+            </div>
+            
+            <div class="content-block">
+                <p>Our maintenance services include plant site management, planning/developing, preventative/predictive maintenance, professional safety, and some/repair/integrated supply and craft personnel and supervision. Fire fighting systems and equipment, etc. For us, clients are more than projects; our reputation hinges on the continued satisfaction of each one. Through every step of our partnership, we assemble the right workforce, with the right skills, to meet your short and long-term maintenance goals.</p>
+                
+                <p>We boast of highly experience and technical staff with versatile knowledge in various oil tools and materials, who offer technical backup to our operations. Fluidem Pentra provides size support coordination for vendors as well as training when required. We provide expert controls oversight to ensure compliance with government regulations.</p>
+                
+                <p>Fluidem-Pentra Engineering Ltd believes that maintenance is one of the tools to optimize production without compromising safety of operation. Our clients can depend on us to provide total maintenance services on projects of any scale that align with their business goals and our professional commitment to excellence and safety.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <p>Ready to discuss your next project? Contact us today to learn how we can help you achieve your goals.</p>
+                <div class="contact-buttons">
+                    <a href="tel: +1 (437) 267-2335" class="cta-button footer-btn">Call Us</a>
+                    <a href="https://www.gmail.com" class="cta-button secondary footer-btn">Email Us</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#mission">Mission</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 5100 Erin Mills Parkway, Unit E100a, Mississuaga, Canada</p>
+                <p><i class="fas fa-phone"></i> +1 (437) 267-2335</p>
+                <p><i class="fas fa-envelope"></i> areacogltd@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Fluiden Pentra Engineering Limited. All rights reserved.</p>
+        </div>
+    </footer>
+    
+
+    <script src="../indexjavascript.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add animation to service items on scroll
+        const observerOptions = {
+            threshold: 0.2
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe service items
+        document.querySelectorAll('.service-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

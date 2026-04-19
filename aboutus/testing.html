@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Services Cards</title>
+    <link rel="stylesheet" href="./testing.css">
+</head>
+<body>
+   <!-- Services Detail Section -->
+        <div class="services-detail">
+            <h2 class="detail-title">Service Details</h2>
+<div class="service-type-card">
+    <div class="maintenance-links-container">
+        <ol class="maintenance-links-grid">
+            <li>
+                <a href="./Assetintergritymanagement.html" class="maintenance-link">
+                    <span>Asset Intergrity Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="./Civilconstructionservices.html" class="maintenance-link">
+                    <span>Civil Construction Services</span>
+                </a>
+            </li>
+            <li>
+                <a href="./Engineering&maintenanceservices.html" class="maintenance-link">
+                    <span>Engineering & Maintenance Services</span>
+                </a>
+            </li>
+            <li>
+                <a href="./Fieldservices.html" class="maintenance-link">
+                    <span>Field Services</span>
+                </a>
+            </li>
+            <li>
+                <a href="./Instrumentationservices.html" class="maintenance-link">
+                    <span>Instrumentation Services</span>
+                </a>
+            </li>
+            <li>
+                <a href="./Procuremen&supplyservices.html" class="maintenance-link">
+                    <span>Procurement & Suppyservices</span>
+                </a>
+            </li>
+            <li>
+                <a href="./Productionoperations.html" class="maintenance-link">
+                    <span>Production Operations</span>
+                </a>
+            </li>
+            <li>
+                <a href="./Projectmanagement.html" class="maintenance-link">
+                    <span>Project Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="emergency-maintenance.html" class="maintenance-link">
+                    <span>Bug Fixes</span>
+                </a>
+            </li>
+        </ol>
+    </div>
+</div>
+    
+    <script>
+        // Service Card Interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const learnMoreButtons = document.querySelectorAll('.learn-more-btn');
+            const detailSections = document.querySelectorAll('.detail-content');
+            const backButtons = document.querySelectorAll('.back-btn');
+            const cardsContainer = document.querySelector('.cards-container');
+            const servicesDetail = document.querySelector('.services-detail');
+            
+            // Handle Learn More button clicks
+            learnMoreButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hide all detail sections
+                    detailSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show the selected detail section
+                    const service = this.getAttribute('data-service');
+                    const targetSection = document.querySelector(`#${service}-detail`);
+                    
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        
+                        // Scroll to the detail section
+                        window.scrollTo({
+                            top: servicesDetail.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    // Add click feedback
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Handle Back button clicks
+            backButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hide all detail sections
+                    detailSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Scroll back to cards
+                    window.scrollTo({
+                        top: cardsContainer.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Add hover effect to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('.nav-links a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Only handle internal anchor links
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        
+                        const targetId = href;
+                        const targetSection = document.querySelector(targetId);
+                        
+                        if (targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

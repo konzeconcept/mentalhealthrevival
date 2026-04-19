@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluiden Pentra | Maintenance Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../aboutus/style.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #222;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+        /* Content Sections */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #1a3a5f;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4fd1c5;
+            display: inline-block;
+        }
+        
+        .content-block {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        .content-block p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #4a5568;
+        }
+        
+        .highlight {
+            background-color: #f0f9ff;
+            padding: 25px;
+            border-left: 5px solid #2c5282;
+            margin: 30px 0;
+            font-style: italic;
+        }
+        
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .image-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 280px;
+            position: relative;
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .image-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 58, 95, 0.85);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: #f8fafc;
+            padding: 60px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-item {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-item i {
+            font-size: 2.5rem;
+            color: #2c5282;
+            margin-bottom: 20px;
+        }
+        
+        .service-item h3 {
+            font-size: 1.4rem;
+            color: #1a3a5f;
+            margin-bottom: 15px;
+        }
+                
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+
+    table {
+      width: 80%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      border: 2px solid black;  /* adds a border around the whole table */
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      background-color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      margin-bottom: 5rem;
+      margin-top: 5rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border: 2px solid #ddd;
+    }
+
+    th {
+      background-color: #022a80;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+      transition: 0.3s;
+    }
+
+    caption {
+      caption-side: top;
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      font-weight: bold;
+      margin: 40px;
+    }
+    .main-caption {
+    font-size: 1.5em;
+    color: #01215e;
+    font-weight: bold;
+    display: block;
+    margin-top: 5px;
+  }
+
+  .sub-caption {
+    font-size: 1Rem;
+    color: #000000;
+    display: block;
+    margin-top: 3px;
+    padding-bottom: 10px;
+  }
+
+  .Maintenance {
+    font-size: 3rem;
+    color: #e7c403;
+
+  }
+
+  .logo-strip {
+  display: flex;
+  justify-content: center;   /* tighter layout */
+  align-items: center;
+  gap: 100px;                 /* reduce spacing */
+  padding: 15px 0;
+}
+
+.logo-strip img {
+  max-width: 100px;           /* 🔥 smaller size */
+  height: auto;
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.logo-strip img:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+.center-text {
+  max-width: 1000px;      /* control line length */
+  margin: 20px auto;    /* center horizontally */
+  text-align: center;   /* center the text */
+}
+
+.center-text h3 {
+  font-weight: 500;
+  line-height: 1.6;
+  color: #000000;
+}
+.bac-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 28px;
+  background-color: #013772;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.bac-button i {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect */
+.bac-button:hover {
+  background-color: #9a8604;
+  transform: translateY(-2px);
+}
+
+/* Arrow animation */
+.bac-button:hover i {
+  transform: translateX(4px);
+}
+
+/* Extra width option */
+.extra-wide {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+.button-center {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <!-- ==================== NAVIGATION MENU ==================== -->
+     <!-- Header with Navigation -->
+    <header class="navbar">
+        <div class="logo-container">
+            <!-- Replace with your company logo -->
+            <img src="../Images/fluidenlogo.jpg" alt="Fluiden Pentra Logo" class="logo-img">
+            <div class="logo-text">Fluiden Pentra Engineering LTD.</div>
+        </div>
+        
+        <!-- Desktop Navigation -->
+          <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="../product and services/ourservices.html">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <!-- Hamburger Menu Button (Mobile Only) -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>
+                <span class="Maintenance">EVIDENCE OF SOME COMPLETED PROJECTS</span>
+            </h2>
+            <p>We have been providing world-class services ranging from Oil and Gas upstream facilities, pipelines, tank farms, refineries and gas processing plants worldwide.</p>
+        </div>
+    </section>
+
+    <table>
+    <!-- <caption>
+
+    <span class="main-caption">EVIDENCE OF SOME COMPLETED PROJECTS.</span>
+    <span class="sub-caption">We have put in years of diligent work to acive great output and satisfaction with our clients , which we are proud to work 
+we have secured projects and completed with resounding results, some are listed below.</span>
+
+    </caption> -->
+    <thead>
+      <tr>
+        <th style="width: 50px;">S/N</th>
+        <th>PROJECT NAME</th>
+        <th>CLIENT NAME</th>
+        <th>YEAR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Maintenance of Electrical Systems at OBOB</td>
+        <td>Oando</td>
+        <td>2025 and still ongoing 
+</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Fiscal Gas Metering Contract in NAOC OBOB and Indorama Location </td>
+        <td>NAOC Ltd</td>
+        <td> 2021 and still ongoing</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>IMPOSITION OF ROOF WITH STEEL TRUSSES AND ALUMINUM ROOFING SHEET COVERING AT THE PPU OLD CONTROL ROOM BUILDING</td>
+        <td>WRPC LIMITED</td>
+        <td>Jan Completed 2025</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Sand cleaning in NAE Abo offshorelocation</td>
+        <td>NAE Ltd </td>
+        <td>2021 and still ongoing</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>RE-ROOFING OF 12-K- 01/02 COMPRESSOR HOUSE IN AREA 2 FUEL PLANT </td>
+        <td>WRPC LIMITED </td>
+        <td>Completed 2024</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>CONSTRUCTION OF RESIDUE GAS COMPRESSOR & COOLER FOUNDATION (X2381 TO X2385) AT GPP3, 4 & 5 DRAWING NO-SEPC-2022-GPP3-CIV-DWG249-REV-01FORAJA ENERGY FZE AT OKOPEDI, IKOT ABASI, STERLING GLOBAL OML-13</td>
+        <td>Sterling Global, Eket </td>
+        <td>Completed July 2023</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>CONSTRUCTION OF RESIDUE GAS COMPRESSOR & COOLER FOUNDATION (X2381 TO X2385) AT GPP3, 4 & 5 DRAWING NO-SEPC-2022-GPP3-CIV-DWG249-REV-01FORAJA ENERGY FZE AT OKOPEDI, IKOT ABASI, STERLING GLOBAL OML-13</td>
+        <td>Sterling Global, Eket </td>
+        <td>Completed August 2023</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>CONSTRUCTION OF THREE(3) NUMBERS IP SEPARATOR SKID FOUNDATION (25.500 M X 8.800 M) AT MFS PROCESSING AREA (DWG.NO-SEPA-15015-MFSFF-CV-21-DWG 338/339/340-REV-0 OML-13</td>
+        <td>Sterling Global, Eket </td>
+        <td>Completed March 2024</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>CONSTRUCTION OF 10KM WIDE ACCESS ROAD FOR UTA SHALLOW DEVELOPMENT OML-13</td>
+        <td>Sterling Global, Eket </td>
+        <td>Completed January 2024</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>Engineering Construction of Elile Amadaka Eastern Obolo Rig Foundation</td>
+        <td>Sterling Global, Eket </td>
+        <td>2023</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>SUPPLY OF HIPPS VALVES FOR OML-13 SEPARATOR @ IKOT ABASI, OML-13</td>
+        <td>Sterling Global, Eket </td>
+        <td>2023</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>Sand filling, Leveling and Compacting of 150 by 150mtrs for Rig Location at OML 13 (KAMPA)</td>
+        <td>Sterling Global, Eket </td>
+        <td>2023</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td>Pump Maintenance Contract for Sterling Global Ekim East Land Drilling Rig (Crude Line) at OML 13 (PR NO 4692023. PVAK/13/23/114(KAMPA)</td>
+        <td>Parallel Runways (Sterling Global, Eket) </td>
+        <td>October 2023</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td>Pump Maintenance Contract for Sterling Global Iboto West Land Drilling Rig (Crude Line) at OML 13 (PR NO 429 2023. PVAK/13/23/109</td>
+        <td>Parallel Runways (Sterling Global, Eket) </td>
+        <td>July 2023</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td>Pump Maintenance Contract for Sterling Global Onna East Land Drilling Rig (Crude Line) at OML 13 (PR NO 402 2023.PVAK/13/23/103)</td>
+        <td>Parallel Runways (Sterling Global, Eket) </td>
+        <td>April 2023</td>
+      </tr>
+      <tr>
+        <td>16</td>
+        <td>Maintenance and Repair of Electrical System for IKOTA Estern OBOLO RIG 5 at OML 13 (PR 392-23. PVAK/13/23101</td>
+        <td>Parallel Runways (Sterling Global, Eket) </td>
+        <td>February 2023</td>
+      </tr>
+      <tr>
+        <td>17</td>
+        <td>Maintenance and Repair of Electrical System for ONNA EAST RIG 15 at OML 13 (PR 573-2023. PVAK/13/23/125</td>
+        <td>Parallel Runways (Sterling Global, Eket) </td>
+        <td>November 2023</td>
+      </tr>
+      <tr>
+        <td>18</td>
+        <td>Maintenance and Repair of Electrical System for IKO RIG 3 at OML 13 (PR 407-2023. PVAK/13/23/108 Refinery </td>
+        <td>Parallel Runways (Sterling Global, Eket) </td>
+        <td>May 2023</td>
+      </tr>
+      <tr>
+        <td>19</td>
+        <td>Maintenance and Repair of Electrical System for IKO EASTERN OBOLO RIG 10 at OML 13 (PR 365-2023. PVAK/13/23/082 </td>
+        <td>Parallel Runways (Sterling Global, Eket) </td>
+        <td>January 2023</td>
+      </tr>
+      <tr>
+        <td>20</td>
+        <td>EXTENSION OF EKIM WEST EXISTING RIG FOUNDATION 4 NOS OF CELLAR @OML-13 </td>
+        <td>Sterling Global, Eket  </td>
+        <td>2023</td>
+      </tr>
+      <tr>
+        <td>21</td>
+        <td>Construction of 12x12 cofferdam in NAOC Funtua Ogoda Brass Swamp Area </td>
+        <td>NAOCLtd  </td>
+        <td>2023</td>
+      </tr>
+      <tr>
+        <td>22</td>
+        <td>On-line Leak Repair in NAOC Land Area using composite repair on process pipe and pipelines </td>
+        <td>NAOCLtd  </td>
+        <td> 2022 and still ongoing</td>
+      </tr>
+       <tr>
+        <td>23</td>
+        <td>Procurement and Supply of HIPPS andControl Valves Amukpe  activities</td>
+        <td>Sterling Global, Kwale  </td>
+        <td> 2022</td>
+      </tr>
+      <tr>
+        <td>24</td>
+        <td>EConceptual  Studies for Kwale Crude Oil Storage Tank Project</td>
+        <td>Sterling Global, Kwale  </td>
+        <td> 2021</td>
+      </tr>
+      <tr>
+        <td>25</td>
+        <td>EPC for Kwale Crude Lift Installation  Project</td>
+        <td>Sterling Global, Kwale  </td>
+        <td> 2020</td>
+      </tr>
+      <tr>
+        <td>26</td>
+        <td>EPC for Amukpe Crude  Oil Storage Tank Project </td>
+        <td>Sterling Global, Kwale  </td>
+        <td> 2019</td>
+      </tr>
+      <tr>
+        <td>27</td>
+        <td>FEED for Oben Flowstation Fire Fighting System Upgrade Project  </td>
+        <td>Sterling Global, Kwale  </td>
+        <td> 2017-2018</td>
+      </tr>
+      <tr>
+        <td>28</td>
+        <td>LAYING OF 6"OLEH FLOWLINE-STRINGA  </td>
+        <td>NAOC Ltd </td>
+        <td>October 2018</td>
+      </tr>
+      <tr>
+        <td>29</td>
+        <td>REMOVAL OF BUNKERING POINTS ON PIPELINE IN LAND AREA (SABOTAGE REPAIRS LAND AREA)  </td>
+        <td>NAOC Ltd </td>
+        <td>2019</td>
+      </tr>
+      <tr>
+        <td>30</td>
+        <td>Contract No. 4600036877 PREPARATION OF FEED AND ITT TECHNICAL DOCUMENTATION FOR EBOCHA OIL CENTRE 2X 50,000BBL   </td>
+        <td>NAOC Ltd </td>
+        <td>2019</td>
+      </tr>
+      <tr>
+        <td>31</td>
+        <td>ContractNo.5000013559 On-line Leak Repair in NAOC Land Area using composite repair on process pipe andpipelines </td>
+        <td>NAOC Ltd </td>
+        <td>2018 to 2019 </td>
+      </tr>
+      <tr>
+        <td>32</td>
+        <td>Dewatering, Thrust Boring and NDT of 12” casing pipe for a flowline installation at Okwuzie /Oguta Road crossing at Mgbede 17 Row in NAOC Facility </td>
+        <td>NAOC Ltd </td>
+        <td>2019 </td>
+      </tr>
+      <tr>
+        <td>33</td>
+        <td>Cofferdam Construction for the Sectional replacement of 24 inches pipeline in Ogoda Funtua Brass NAOC Location  </td>
+        <td>NAOC Ltd </td>
+        <td>2023 </td>
+      </tr>
+      <tr>
+        <td>34</td>
+        <td>Supply of Subsea Treatment and drilling Chemicals For Abo FPSO </td>
+        <td>NAE Ltd </td>
+        <td>2022 </td>
+      </tr>
+
+    </tbody>
+    
+  </table>
+ 
+    
+        </div>
+
+    </section>
+
+<div class="center-text">
+  <h3>
+    We have exceeded our clients expectation over the years, bringing resounding solutions
+    to the way they do their businesses. We continue to serve and provide expert solutions
+    in the industry as we grow together with our customers.
+  </h3>
+</div>
+
+   <section class="logo-strip">
+
+  <img src="../Images/agip.png" alt="agip logo">
+  <img src="../Images/Eroton-E-P-Limited.png" alt="Erotonlogo">
+  <img src="../Images/total.png" alt="Total logo">
+  <img src="../Images/saipem.png" alt="Saipemlogo">
+  <img src="../Images/nlg.jpg" alt="NLNG logo">
+</section>
+<section class="logo-strip">
+  <img src="../Images/Addax_Petroleum.jpg" alt="Addax Petroleumlogo">
+  <img src="../Images/chev.png" alt="Chev logo">
+  <img src="../Images/exon.png" alt="Company 3 logo">
+  <img src="../Images/seplat.png" alt="Company 4 logo">
+  <img src="../Images/shell.png" alt="Company 5 logo">
+</section>
+
+<div class="button-center">
+  <a href="../aboutus/aboutus.html" class="bac-button extra-wide">
+    Back to About <i class="fas fa-arrow-right"></i>
+  </a>
+</div>
+
+<br>
+<br>
+<br>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <p>Ready to discuss your next project? Contact us today to learn how we can help you achieve your goals.</p>
+                <div class="contact-buttons">
+                    <a href="tel:+2347065531372" class="cta-button footer-btn">
+                        <i class="fas fa-phone"></i> Call Us
+                    </a>
+                    <a href="mailto:info@fluidpenpentra.com" class="cta-button secondary footer-btn">
+                        <i class="fas fa-envelope"></i> Email Us
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#mission"><i class="fas fa-bullseye"></i> Mission</a></li>
+                    <li><a href="#services"><i class="fas fa-cogs"></i> Services</a></li>
+                    <li><a href="#contact"><i class="fas fa-address-book"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> KM 16 East West Road, Port-Harcourt, Rivers State, Nigeria</p>
+                    <p><i class="fas fa-phone"></i> +234-70655-31372</p>
+                    <p><i class="fas fa-phone"></i> +234-909-316-1607</p>
+                    <p><i class="fas fa-envelope"></i> info@fluidpenpentra.com</p>
+                    <p><i class="fas fa-globe"></i> https://fluidenpentra.com</p>
+                </div>
+            </div>
+            
+            <!-- <div class="footer-section">
+                <h3>Business Hours</h3>
+                <div class="business-hours">
+                    <p><strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM</p>
+                    <p><strong>Saturday:</strong> 9:00 AM - 2:00 PM</p>
+                    <p><strong>Sunday:</strong> Closed</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div> -->
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Fluiden Pentra Engineering Limited. All rights reserved. | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script src="../indexjavascript.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add animation to service items on scroll
+        const observerOptions = {
+            threshold: 0.2
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe service items
+        document.querySelectorAll('.service-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

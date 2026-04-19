@@ -1,0 +1,487 @@
+<?php
+session_start();
+require_once 'incs/config.php'; // This will be updated for mentalhealthrevival database
+
+// Initialize variables
+$fullname = $email = $phone = $referral_code = $about_us = "";
+$errors = [];
+$success = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Get and sanitize form data
+    $fullname = trim($_POST['fullname'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $referral_code = trim($_POST['referral_code'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
+    $about_us = trim($_POST['about_us'] ?? '');
+    
+    // Validation
+    
+    // Fullname validation
+    if (empty($fullname)) {
+        $errors['fullname'] = "Full name is required";
+    } elseif (strlen($fullname) < 3) {
+        $errors['fullname'] = "Full name must be at least 3 characters";
+    } elseif (!preg_match("/^[a-zA-Z\s]+$/", $fullname)) {
+        $errors['fullname'] = "Full name can only contain letters and spaces";
+    }
+    
+    // Email validation
+    if (empty($email)) {
+        $errors['email'] = "Email is required";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Please enter a valid email address";
+    }
+    
+    // Phone validation
+    if (empty($phone)) {
+        $errors['phone'] = "Phone number is required";
+    } elseif (!preg_match("/^[0-9]{10,15}$/", preg_replace("/[^0-9]/", "", $phone))) {
+        $errors['phone'] = "Please enter a valid phone number (10-15 digits)";
+    }
+    
+    // Password validation
+    if (empty($password)) {
+        $errors['password'] = "Password is required";
+    } elseif (strlen($password) < 8) {
+        $errors['password'] = "Password must be at least 8 characters";
+    } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/", $password)) {
+        $errors['password'] = "Password must contain at least one uppercase letter, one lowercase letter, and one number";
+    }
+    
+    // Confirm password validation
+    if ($password !== $confirm_password) {
+        $errors['confirm_password'] = "Passwords do not match";
+    }
+    
+    // Check if email already exists in mentalhealthrevival database
+    if (empty($errors)) {
+        try {
+            $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+            $stmt->execute([$email]);
+            
+            if ($stmt->rowCount() > 0) {
+                $errors['email'] = "This email is already registered";
+            }
+        } catch(PDOException $e) {
+            $errors['database'] = "Database error: " . $e->getMessage();
+        }
+    }
+    
+    // If no errors, insert into mentalhealthrevival database
+    if (empty($errors)) {
+        try {
+            // Hash the password
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            
+            // Prepare SQL statement for mentalhealthrevival database
+            $sql = "INSERT INTO users (fullname, email, phone, password, about_us) 
+                    VALUES (?, ?, ?, ?, ?)";
+            
+            $stmt = $pdo->prepare($sql);
+            
+            if ($stmt->execute([$fullname, $email, $phone, $hashed_password, $about_us])) {
+                $success = "Registration successful! Welcome to Mental Health Revival.";
+                
+                // Clear form data after successful registration
+                $fullname = $email = $phone = $referral_code = $about_us = "";
+                
+                // Optional: Redirect to login page after 3 seconds
+                header("refresh:3;url=login.php");
+            } else {
+                $errors['database'] = "Registration failed. Please try again.";
+            }
+        } catch(PDOException $e) {
+            $errors['database'] = "Database error: " . $e->getMessage();
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Revival - Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c7da0 0%, #1f5068 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .registration-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        label .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.1);
+        }
+        
+        input.error,
+        textarea.error {
+            border-color: #e74c3c;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            text-align: center;
+        }
+        
+        .error-box {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2c7da0 0%, #1f5068 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin-top: 10px;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 125, 160, 0.4);
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            height: 4px;
+            background: #e1e1e1;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .password-strength-bar.weak {
+            background: #e74c3c;
+            width: 33.33%;
+        }
+        
+        .password-strength-bar.medium {
+            background: #f39c12;
+            width: 66.66%;
+        }
+        
+        .password-strength-bar.strong {
+            background: #27ae60;
+            width: 100%;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .login-link a {
+            color: #2c7da0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .registration-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="registration-form">
+            <h2>Mental Health Revival</h2>
+            <p class="subtitle">Join our supportive community</p>
+            
+            <?php if (!empty($errors)): ?>
+                <div class="error-box">
+                    <strong>Please fix the following errors:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <?php foreach($errors as $error): ?>
+                            <li><?php echo htmlspecialchars($error); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+            
+            <?php if ($success): ?>
+                <div class="success-message">
+                    <strong><?php echo htmlspecialchars($success); ?></strong>
+                    <p style="margin-top: 10px; font-size: 14px;">Redirecting to login page...</p>
+                </div>
+            <?php endif; ?>
+            
+            <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" id="registrationForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name <span class="required">*</span></label>
+                    <input type="text" 
+                           id="fullname" 
+                           name="fullname" 
+                           value="<?php echo htmlspecialchars($fullname); ?>" 
+                           placeholder="Enter your full name"
+                           class="<?php echo isset($errors['fullname']) ? 'error' : ''; ?>"
+                           required>
+                    <?php if (isset($errors['fullname'])): ?>
+                        <span class="error-message"><?php echo $errors['fullname']; ?></span>
+                    <?php endif; ?>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" 
+                               id="email" 
+                               name="email" 
+                               value="<?php echo htmlspecialchars($email); ?>" 
+                               placeholder="you@example.com"
+                               class="<?php echo isset($errors['email']) ? 'error' : ''; ?>"
+                               required>
+                        <?php if (isset($errors['email'])): ?>
+                            <span class="error-message"><?php echo $errors['email']; ?></span>
+                        <?php endif; ?>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" 
+                               id="phone" 
+                               name="phone" 
+                               value="<?php echo htmlspecialchars($phone); ?>" 
+                               placeholder="+1234567890"
+                               class="<?php echo isset($errors['phone']) ? 'error' : ''; ?>"
+                               required>
+                        <?php if (isset($errors['phone'])): ?>
+                            <span class="error-message"><?php echo $errors['phone']; ?></span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <input type="password" 
+                               id="password" 
+                               name="password" 
+                               placeholder="Create a strong password"
+                               class="<?php echo isset($errors['password']) ? 'error' : ''; ?>"
+                               required>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="passwordStrength"></div>
+                        </div>
+                        <?php if (isset($errors['password'])): ?>
+                            <span class="error-message"><?php echo $errors['password']; ?></span>
+                        <?php endif; ?>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password <span class="required">*</span></label>
+                        <input type="password" 
+                               id="confirm_password" 
+                               name="confirm_password" 
+                               placeholder="Re-enter your password"
+                               class="<?php echo isset($errors['confirm_password']) ? 'error' : ''; ?>"
+                               required>
+                        <?php if (isset($errors['confirm_password'])): ?>
+                            <span class="error-message"><?php echo $errors['confirm_password']; ?></span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="about_us">Tell us about yourself (Optional)</label>
+                    <textarea id="about_us" 
+                              name="about_us" 
+                              rows="3" 
+                              placeholder="Share your journey or why you're joining our mental health community"><?php echo htmlspecialchars($about_us); ?></textarea>
+                </div>
+                
+                <button type="submit">Join the Community</button>
+                
+                <div class="login-link">
+                    Already have an account? <a href="login.php">Sign in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrength');
+            
+            // Remove all classes
+            strengthBar.className = 'password-strength-bar';
+            
+            if (password.length === 0) {
+                strengthBar.style.width = '0';
+                return;
+            }
+            
+            // Check password strength
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength += 1;
+            if (password.length >= 12) strength += 1;
+            
+            // Character variety checks
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 1;
+            
+            // Set strength class
+            if (strength <= 2) {
+                strengthBar.classList.add('weak');
+            } else if (strength <= 4) {
+                strengthBar.classList.add('medium');
+            } else {
+                strengthBar.classList.add('strong');
+            }
+        });
+        
+        // Live password match check
+        document.getElementById('confirm_password').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (confirmPassword.length > 0) {
+                if (password === confirmPassword) {
+                    this.style.borderColor = '#27ae60';
+                } else {
+                    this.style.borderColor = '#e74c3c';
+                }
+            } else {
+                this.style.borderColor = '#e1e1e1';
+            }
+        });
+        
+        // Form submission loading state
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = 'Creating Account...';
+            submitBtn.disabled = true;
+        });
+    </script>
+
+</body>
+</html>
